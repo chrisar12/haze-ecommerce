@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haze | Ropa Moderna y Premium</title>
+    <!-- Fuentes de Google: Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Iconos de FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Overlay global -->
+    <div class="overlay" id="global-overlay"></div>
+
+    <!-- Navegación -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">HAZE</a>
+            
+            <nav class="nav-links" id="nav-links">
+                <a href="hombres.html">Hombres</a>
+                <a href="#mujeres">Mujeres</a>
+                <a href="accesorios.html">Accesorios</a>
+                <a href="#ofertas" class="sale-link">Ofertas</a>
+            </nav>
+            
+            <div class="nav-icons">
+                <button aria-label="Buscar" class="icon-btn"><i class="fas fa-search"></i></button>
+                <button aria-label="Usuario" class="icon-btn" id="btn-register"><i class="far fa-user"></i></button>
+                <button aria-label="Carrito" class="icon-btn cart-btn" id="btn-cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <!-- Menú Hamburguesa para móviles -->
+                <button aria-label="Menú" class="icon-btn menu-toggle" id="btn-menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Carrito Lateral (Sidebar) -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <button class="close-btn" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Los items del carrito se insertan por JS -->
+            <p class="empty-cart-msg">Tu carrito está vacío.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-block">Pagar</button>
+        </div>
+    </div>
+
+    <!-- Modal de Producto -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-product-modal"><i class="fas fa-times"></i></button>
+            <div class="product-modal-layout">
+                <div class="product-modal-image">
+                    <img id="modal-img" src="" alt="Producto">
+                </div>
+                <div class="product-modal-info">
+                    <h2 id="modal-title">Nombre del Producto</h2>
+                    <p class="price" id="modal-price">$0.00</p>
+                    <p class="description">Esta prenda está confeccionada con materiales premium de la más alta calidad, diseñada para ofrecer confort y estilo en cualquier situación.</p>
+                    
+                    <div class="product-options">
+                        <div class="option-group">
+                            <h4>Talla</h4>
+                            <div class="size-selector">
+                                <button class="size-btn">S</button>
+                                <button class="size-btn active">M</button>
+                                <button class="size-btn">L</button>
+                                <button class="size-btn">XL</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block btn-add-modal">Añadir al Carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content register-modal-content">
+            <button class="modal-close" id="close-register-modal"><i class="fas fa-times"></i></button>
+            <h2>Únete a Haze</h2>
+            <p>Regístrate para obtener ofertas exclusivas.</p>
+            
+            <form id="google-sheet-form">
+                <div class="form-group">
+                    <label for="reg-name">Nombre Completo</label>
+                    <input type="text" id="reg-name" name="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Correo Electrónico</label>
+                    <input type="email" id="reg-email" name="email" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="btn-submit-reg">Registrarme</button>
+                <div id="form-message" class="form-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sección Hero -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="assets/hero.png" alt="Colección de Verano">
+        </div>
+        <div class="hero-content">
+            <h1>NUEVA COLECCIÓN</h1>
+            <p>Diseños premium para tu estilo de vida activo.</p>
+            <div class="hero-buttons">
+                <a href="#productos" class="btn btn-primary">Comprar Ahora</a>
+                <a href="hombres.html" class="btn btn-outline">Ver Hombres</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos Destacados -->
+    <section class="featured-products" id="productos">
+        <div class="section-header">
+            <h2>LOS MÁS VENDIDOS</h2>
+            <a href="#" class="view-all">Ver todo <i class="fas fa-arrow-right"></i></a>
+        </div>
+        
+        <div class="product-grid">
+            <!-- Producto 1 -->
+            <div class="product-card" data-id="1" data-title="Camiseta Essential Haze" data-price="35.00" data-img="assets/product1.png">
+                <div class="product-image">
+                    <img src="assets/product1.png" alt="Camiseta Essential">
+                    <div class="product-overlay">
+                        <button class="btn-add-cart">Añadir al carrito</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Camiseta Essential Haze</h3>
+                    <p class="category">Hombre</p>
+                    <p class="price">$35.00</p>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="product-card" data-id="2" data-title="Boardshorts Phantom" data-price="60.00" data-img="assets/product2.png">
+                <div class="product-image">
+                    <img src="assets/product2.png" alt="Boardshorts Phantom">
+                    <div class="product-overlay">
+                        <button class="btn-add-cart">Añadir al carrito</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Boardshorts Phantom</h3>
+                    <p class="category">Hombre</p>
+                    <p class="price">$60.00</p>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="product-card" data-id="3" data-title="Sudadera Premium Logo" data-price="65.00" data-img="assets/product3.png">
+                <div class="product-image">
+                    <img src="assets/product3.png" alt="Hoodie Premium">
+                    <div class="product-overlay">
+                        <button class="btn-add-cart">Añadir al carrito</button>
+                    </div>
+                    <span class="badge sale">Oferta</span>
+                </div>
+                <div class="product-info">
+                    <h3>Sudadera Premium Logo</h3>
+                    <p class="category">Unisex</p>
+                    <p class="price"><span class="old-price">$85.00</span> $65.00</p>
+                </div>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="product-card" data-id="4" data-title="Gorra Snapback Clásica" data-price="25.00" data-img="assets/product4.png">
+                <div class="product-image">
+                    <img src="assets/product4.png" alt="Gorra Clásica">
+                    <div class="product-overlay">
+                        <button class="btn-add-cart">Añadir al carrito</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h3>Gorra Snapback Clásica</h3>
+                    <p class="category">Accesorios</p>
+                    <p class="price">$25.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <h2 class="footer-logo">HAZE</h2>
+                <p>Equipando tu estilo de vida desde 2026. Calidad premium para donde quiera que vayas.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Comprar</h3>
+                <ul>
+                    <li><a href="hombres.html">Hombres</a></li>
+                    <li><a href="#">Mujeres</a></li>
+                    <li><a href="#">Niños</a></li>
+                    <li><a href="#">Ofertas</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Ayuda</h3>
+                <ul>
+                    <li><a href="#">Rastrear Pedido</a></li>
+                    <li><a href="#">Devoluciones</a></li>
+                    <li><a href="#">Envíos</a></li>
+                    <li><a href="#">Contáctanos</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col newsletter">
+                <h3>Únete a nosotros</h3>
+                <p>Suscríbete para recibir noticias y ofertas exclusivas.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Tu correo electrónico" required>
+                    <button type="submit">Suscribir</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Haze Todos los derechos reservados.</p>
+            <div class="legal-links">
+                <a href="#">Términos de Uso</a>
+                <a href="#">Política de Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
